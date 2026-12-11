@@ -1,0 +1,36 @@
+/* Design tokens: the colours, fonts and sizes used across the site.
+   Change a value here and it changes everywhere. See DESIGN.md.
+   Contrast checked (WCAG AA needs 4.5:1 for normal text):
+   text on background 16.9:1, accent on background 6.0:1, white on accent 6.4:1 */
+
+:root {
+  /* Colour (light only, there is no dark mode) */
+  --color-bg: #fbf7ee;
+  --color-surface: #f3ebdb;
+  --color-text: #1f1410;
+  --color-text-muted: #5e4b42;
+  --color-accent: #8a4f3a;
+  --color-on-accent: #ffffff;
+  --color-focus: #1f1410;
+
+  /* Fonts: web fonts first, then system fonts so text shows straight away */
+  --font-heading: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+
+  /* Shape */
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --max-width: 72rem;
+  --tap-target: 2.75rem; /* 44px */
+}

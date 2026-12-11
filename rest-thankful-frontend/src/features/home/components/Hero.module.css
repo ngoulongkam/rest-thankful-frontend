@@ -1,0 +1,87 @@
+/* Mobile first: photo on top, text panel underneath.
+   From 48rem (768px) the panel overlaps the bottom-left of the photo. */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-2) var(--space-5);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-1) 0;
+}
+
+.heading {
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0.5rem 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 150ms ease-out;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+/* The panel only overlaps the photo on wide screens (1024px and up). On tablets
+   the photo is too short to hold the text, so it stays underneath like on phones. */
+@media (min-width: 64rem) {
+  .image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .panel {
+    position: absolute;
+    left: calc(var(--space-3) + var(--space-3));
+    bottom: calc(var(--space-5) + var(--space-3));
+    max-width: 26rem;
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+}
+
+/* One gentle fade-up when the page loads. Only for visitors who have not
+   asked their device to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: fade-up 500ms ease-out both;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
