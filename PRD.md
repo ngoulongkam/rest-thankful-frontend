@@ -1,0 +1,101 @@
+# PRD: Product Requirements Document
+
+Project: **rest-thankful-frontend**
+
+> This is a first version. Items marked **TBC** (to be confirmed) are unknown for now. Do not guess them when building.
+
+## 1. Product overview
+
+### What is it?
+The frontend website for **Rest & Be Thankful Cafe**, a coffee shop in Llandudno, Wales.
+
+### About the cafe
+> "The cliff top cafe with a heart of gold. A walk around the Marine Drive on the Great Orme is a fascinating experience, with a wealth of archaeology, geology and biology on view. But it's a thirsty walk, and all uphill. Half way round, at the highest point, there's a great surprise in store."
+>
+> Source: visitconwy.org.uk
+
+**Key selling points**
+- Located on the Great Orme's Marine Drive, at the highest point of the walk.
+- A welcome stop for refreshments halfway round a long, uphill walk.
+- The location itself is a tourist attraction.
+
+### The problem
+The cafe does not have a website today. Tourists cannot easily find out about it online, especially where it is. Regular customers already know the cafe, so they are not the main audience.
+
+### The solution
+This website will be the cafe's **main online presence**, helping tourists discover the cafe and plan a visit.
+
+### Target audience
+| Audience | Priority |
+|---|---|
+| Tourists and walkers visiting the Great Orme | Primary |
+| Regular and local customers | Secondary |
+
+### Goal
+A visitor should be able to quickly learn **what the cafe is**, **where it is**, **when it is open**, and **how to contact it**.
+
+## 2. Features
+
+Each feature should become its own folder under `src/features/` (see the feature-based architecture in `CLAUDE.md`).
+
+| Feature | Description | Priority |
+|---|---|---|
+| **Homepage** | First impression: cafe name, a short welcome, and links to the other sections. | Must have |
+| **About us** | The cafe's story and what makes it special. | Must have |
+| **Photo gallery** | Photos of the cafe, food, drinks and views. Every image needs useful alt text. | Must have |
+| **Opening hours** | When the cafe is open, including any seasonal changes. | Must have |
+| **Location** | Where the cafe is, with a link to Google Maps. | Must have |
+| **Contact information** | Phone, email and address, shown as text. | Must have |
+
+**Notes**
+- Contact information is **display only**. There is no contact form for now. This keeps the site simple and reduces security risks. A form could be added later.
+- **Out of scope for now:** online ordering, table bookings, user accounts, payments, and a content management system.
+- **Maybe later (to decide):** a menu page.
+
+## 3. Requirements
+
+### 3.1 Accessibility
+The website must be usable by as many people as possible.
+
+- Target **WCAG 2.2 Level AA**. This includes everything in WCAG 2.0, which is what was originally asked for. Newer versions are backward-compatible, and WCAG 2.1 AA is the UK public-sector standard. *(To confirm.)*
+- Use semantic HTML (proper headings, landmarks, lists, buttons and links).
+- Everything must work with a **keyboard** alone, with a clearly visible focus indicator.
+- Text must have enough **colour contrast** and be readable when zoomed or resized.
+- All meaningful images need **alt text**. Decorative images should be hidden from screen readers.
+- Check with a screen reader and an automated tool (for example axe or Lighthouse).
+
+### 3.2 Performance and resilience
+Few concurrent users are expected, but the site should not be easy to flood or abuse.
+
+- Build as a **static site**, so there is no server code to overload.
+- **Rate limiting, caching and DDoS protection** cannot be done in the frontend code. They must come from the **hosting or CDN layer** (for example Cloudflare or the host's built-in features). Choose this at deployment time. *(TBC)*
+- Optimise images (right size, modern formats, lazy loading).
+- Keep the code bundle small and avoid unnecessary third-party scripts.
+- Target a Lighthouse performance score of **90+**, on mobile too.
+- Mobile-first, responsive design.
+
+### 3.3 Security (security comes first)
+Security must be considered from the start of every change.
+
+- Serve the site over **HTTPS only**.
+- Set **security headers** at the host: Content-Security-Policy, X-Content-Type-Options, frame protection and Referrer-Policy.
+- Never put **secrets or API keys** in the frontend code.
+- Keep **dependencies minimal** and check them regularly (for example `npm audit`).
+- The site has **no user input** for now, which keeps the attack surface small.
+- External links use `rel="noopener noreferrer"`.
+- Show Google Maps as a **link**, not an embedded map, at first. This limits third-party tracking and scripts.
+
+## 4. Open questions (TBC)
+
+- [ ] Cafe address and exact location
+- [ ] Opening hours, including seasonal changes
+- [ ] Phone number and email address
+- [ ] Photos: who provides them, and permission to use them
+- [ ] Permission to reuse the visitconwy.org.uk text (or write our own)
+- [ ] Domain name and hosting provider
+- [ ] Confirm WCAG version (2.0 vs 2.2 AA)
+- [ ] Whether to add a menu page
+
+## 5. Not covered yet
+
+User journeys, visual design and branding, deployment plan, and detailed test plan. These can become separate docs later.
