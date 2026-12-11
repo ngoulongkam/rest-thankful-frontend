@@ -19,6 +19,17 @@ The frontend website for **Rest & Be Thankful Cafe**, a coffee shop in Llandudno
 - A welcome stop for refreshments halfway round a long, uphill walk.
 - The location itself is a tourist attraction.
 
+### Cafe facts
+Source of truth: `FACT.md`.
+
+| Item | Fact |
+|---|---|
+| Business name | Rest & Be Thankful Cafe |
+| Opening hours | Every day, 10am - 5pm |
+| Seasonal changes | Closed in January. Usually reopens from February. |
+| Address | Marine Drive, Llandudno, LL30 2XD |
+| Contact number | 01492 870 004 |
+
 ### The problem
 The cafe does not have a website today. Tourists cannot easily find out about it online, especially where it is. Regular customers already know the cafe, so they are not the main audience.
 
@@ -43,9 +54,9 @@ Each feature should become its own folder under `src/features/` (see the feature
 | **Homepage** | First impression: cafe name, a short welcome, and links to the other sections. | Must have |
 | **About us** | The cafe's story and what makes it special. | Must have |
 | **Photo gallery** | Photos of the cafe, food, drinks and views. Every image needs useful alt text. | Must have |
-| **Opening hours** | When the cafe is open, including any seasonal changes. | Must have |
-| **Location** | Where the cafe is, with a link to Google Maps. | Must have |
-| **Contact information** | Phone, email and address, shown as text. | Must have |
+| **Opening hours** | Open every day, 10am - 5pm. Closed in January, usually reopening from February. | Must have |
+| **Location** | Marine Drive, Llandudno, LL30 2XD, with a link to Google Maps. | Must have |
+| **Contact information** | Phone (01492 870 004) and address, shown as text. Email to be added when available. | Must have |
 
 **Notes**
 - Contact information is **display only**. There is no contact form for now. This keeps the site simple and reduces security risks. A form could be added later.
@@ -85,13 +96,21 @@ Security must be considered from the start of every change.
 - External links use `rel="noopener noreferrer"`.
 - Show Google Maps as a **link**, not an embedded map, at first. This limits third-party tracking and scripts.
 
+### 3.4 Images (learning use only)
+This website is built **for learning only**. It is not a live site for the cafe.
+
+- The `image/` folder (in the repo root) holds **10 `.webp` images copied from Google**. They are used as **placeholders** while learning and building the photo gallery.
+- These images are **not owned by this project** and we do not have permission to publish them.
+- They must **never be deployed to a live site**. Do not publish, host or share them publicly, including through a public git repository.
+- Before any real deployment, **remove them and replace them** with photos the cafe owner provides or has given permission to use, or with properly licensed images.
+- Claude should treat them as placeholders: use them for development and testing only, and remind the user of this restriction before any deployment step.
+
 ## 4. Open questions (TBC)
 
-- [ ] Cafe address and exact location
-- [ ] Opening hours, including seasonal changes
-- [ ] Phone number and email address
-- [ ] Photos: who provides them, and permission to use them
-- [ ] Permission to reuse the visitconwy.org.uk text (or write our own)
+- [x] Cafe address, opening hours (including seasonal changes) and phone number (see `FACT.md`)
+- [ ] Email address (not available yet, so left out for now)
+- [ ] Real photos for the live site: who provides them, and permission to use them (the current images are placeholders, see section 3.4)
+- [ ] Permission to reuse the visitconwy.org.uk text. It stays as the cafe description for now, and can be replaced with a new description later.
 - [ ] Domain name and hosting provider
 - [ ] Confirm WCAG version (2.0 vs 2.2 AA)
 - [ ] Whether to add a menu page
