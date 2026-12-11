@@ -28,7 +28,10 @@ Start with the basics and add more only when needed.
 | UI components | React |
 | Language | TypeScript |
 | Build tool | Vite |
-| Linting (already set up) | oxlint |
+| Linting | oxlint |
+| Unit tests | Vitest + Testing Library |
+| UI and accessibility tests | Playwright + axe |
+| Fonts (self-hosted) | Fraunces and Inter, via Fontsource |
 
 - If you think another tool would help (for example routing, styling, forms, or testing libraries), **suggest it with a short reason** and wait for approval. Do not add it on your own.
 
@@ -52,7 +55,7 @@ Rules:
 - Features should not depend on each other's internals.
 - `shared/` must **never** import from `features/`.
 - Before writing new code, decide which feature it belongs to. If it is used by more than one feature, it goes in `shared/`.
-- The current Vite boilerplate in `src/` is still a flat layout. Restructure it to the layout above when real code begins, not before.
+- The project already follows this layout. Copy the pattern in `src/features/home/` when adding a feature.
 
 ## 4. Project layout and commands
 
@@ -83,7 +86,17 @@ After **every change**:
 
 If you remove or significantly change a test, **explain to the user first**: why it was removed or is no longer needed. Wait for approval.
 
-> **Current status:** no unit-test framework or Playwright tests exist yet. Recommended: **Vitest** (it fits Vite). Propose it to the user and agree on a setup before adding it.
+**How to run the checks** (from the `rest-thankful-frontend/` app folder):
+
+```bash
+npm test             # unit tests (Vitest + Testing Library), files named *.test.tsx next to the code
+npm run test:e2e     # UI tests (Playwright), files in e2e/. Builds the site, then tests desktop and mobile sizes
+npm run lint
+npm run build
+```
+
+- The UI tests include an automatic accessibility scan (axe, WCAG 2.2 AA). Passing it does not replace manual checks such as keyboard use.
+- The Playwright plugin can also be used to open the site and take screenshots to review the look. Do not leave screenshots or `.playwright-mcp/` output in the repo.
 
 ## 7. Rules for updating docs
 

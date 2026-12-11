@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { App } from './App'
@@ -11,6 +11,32 @@ describe('App', () => {
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument() // <footer>
+  })
+
+  it('has a menu with a link to every section, and each link has a matching section', () => {
+    const { container } = render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Main' })
+    const links = within(nav).getAllByRole('link')
+
+    expect(links.map((link) => link.textContent)).toEqual([
+      'About',
+      'Gallery',
+      'Hours',
+      'Contact',
+      'Location',
+    ])
+    for (const link of links) {
+      const id = link.getAttribute('href')!.slice(1)
+      expect(container.querySelector(`#${id}`), `section #${id}`).toBeInTheDocument()
+    }
+  })
+
+  it('shows every section on the one page', () => {
+    render(<App />)
+
+    for (const name of ['About us', 'Gallery', 'Opening hours', 'Find us', 'Contact']) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+    }
   })
 
   it('has exactly one main heading', () => {

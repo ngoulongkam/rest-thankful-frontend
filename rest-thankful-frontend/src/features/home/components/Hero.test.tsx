@@ -22,12 +22,12 @@ describe('Hero', () => {
     expect(photo).not.toHaveAttribute('loading', 'lazy')
   })
 
-  it('has a "Find us" link to the visit section', () => {
+  it('has a "Find us" link to the location section', () => {
     render(<Hero />)
 
     expect(screen.getByRole('link', { name: 'Find us' })).toHaveAttribute(
       'href',
-      '#visit',
+      '#location',
     )
   })
 })

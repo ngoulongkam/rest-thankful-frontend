@@ -1,0 +1,16 @@
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  max-width: 40rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+/* Give links room so they are easy to tap on a phone */
+.card a {
+  display: inline-block;
+  min-height: var(--tap-target);
+  padding-block: 0.5rem;
+}

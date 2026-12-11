@@ -53,7 +53,7 @@ Each feature should become its own folder under `src/features/` (see the feature
 |---|---|---|
 | **Homepage** | First impression: cafe name, a short welcome, and links to the other sections. | Must have |
 | **About us** | The cafe's story and what makes it special. | Must have |
-| **Photo gallery** | Photos of the cafe, food, drinks and views. Every image needs useful alt text. | Must have |
+| **Photo gallery** | Photos of the cafe, food, drinks and views, in a 3 by 3 grid (9 photos). The photo used in the homepage hero is not repeated. Every image needs useful alt text. | Must have |
 | **Opening hours** | Open every day, 10am - 5pm. Closed in January, usually reopening from February. | Must have |
 | **Location** | Marine Drive, Llandudno, LL30 2XD, with a link to Google Maps. | Must have |
 | **Contact information** | Phone (01492 870 004) and address, shown as text. Email to be added when available. | Must have |
@@ -110,7 +110,7 @@ This website is built **for learning only**. It is not a live site for the cafe.
 - [x] Cafe address, opening hours (including seasonal changes) and phone number (see `FACT.md`)
 - [ ] Email address (not available yet, so left out for now)
 - [ ] Real photos for the live site: who provides them, and permission to use them (the current images are placeholders, see section 3.4)
-- [ ] Permission to reuse the visitconwy.org.uk text. It stays as the cafe description for now, and can be replaced with a new description later.
+- [x] The visitconwy.org.uk text is **not used on the website**. The "About us" section has its own draft wording, written from the facts in this document. The visitconwy quote above stays here as background only. Ask the owner to review or replace the About wording.
 - [ ] Domain name and hosting provider
 - [ ] Confirm WCAG version (2.0 vs 2.2 AA)
 - [ ] Whether to add a menu page

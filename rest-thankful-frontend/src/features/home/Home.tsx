@@ -1,12 +1,8 @@
 import { Hero } from './components/Hero'
-import { VisitSummary } from './components/VisitSummary'
 
-// The homepage: a welcoming hero photo, then the key visiting details.
+// The top of the homepage: a welcoming hero photo.
+// The other sections (About, Gallery, ...) are their own features and are
+// put on the page by app/App.tsx.
 export function Home() {
-  return (
-    <>
-      <Hero />
-      <VisitSummary />
-    </>
-  )
+  return <Hero />
 }

@@ -1,2 +1,4 @@
 # Placeholder images copied from Google: learning use only, never publish (see PRD.md section 3.4)
 image/
+# Photos inside each feature (hero, about, gallery) are copies of those placeholder images
+rest-thankful-frontend/src/features/*/assets/

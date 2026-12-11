@@ -4,7 +4,11 @@ How the code in **rest-thankful-frontend** is organised, and the rules every new
 
 Read this together with `CLAUDE.md` (working rules) and `PRD.md` (what we are building).
 
-> **Status:** this describes the **target** structure. The project still has Vite's flat boilerplate in `src/`. Restructure to match this document when real code begins, not before.
+> **Status:** the project follows this structure. All six features exist: `home` (hero), `about`, `gallery`, `opening-hours`, `location` and `contact`. They are shown as sections of **one page**, put together in `src/app/App.tsx`.
+>
+> **Photos:** the photos are placeholders copied from Google, kept in each feature's `assets/` folder (`home/assets/hero.webp`, `about/assets/about.webp`, `gallery/assets/gallery-02.webp` to `gallery-10.webp`, 9 photos). The pattern `rest-thankful-frontend/src/features/*/assets/` is in the root `.gitignore`, so they are never published (see `PRD.md`, section 3.4). A fresh clone will not have them, but the build and tests still work: the hero shows a plain colour block (`src/features/home/placeholder-hero.svg`, which is committed), the About section drops its photo, and the gallery shows "Photos coming soon." Each feature finds its photos with `import.meta.glob`, which returns nothing when a file is missing.
+>
+> **Shared building blocks added:** `Section` (labelled section with an `<h2>` and link id), `Card`, `ExternalLink`, `Wordmark`, and `config/cafe.ts` (the facts from `FACT.md`).
 
 ## 1. The big idea: Feature-Based architecture
 
@@ -164,7 +168,7 @@ main.tsx  →  app  →  features  →  shared
 
 ## 8. Navigation and routing
 
-- **Decision to make (TBC):** the PRD lists a homepage plus sections (about, gallery, hours, location, contact). With this little content, the simplest start is **one page with sections** and in-page anchor links. No routing library is needed yet.
+- **Decided:** the site is **one page with sections** and in-page anchor links (`#about`, `#gallery`, `#opening-hours`, `#location`, `#contact`). The menu in `app/App.tsx` lists them, and every link is always visible (no hidden menu). No routing library is used.
 - If separate pages are wanted later, suggest a router (such as React Router) to the user first. Route setup would live in `app/`, and each page would be built from feature components.
 
 ## 9. Data and state
@@ -198,24 +202,16 @@ These requirements from `PRD.md` apply to **every** feature.
 - **UI/end-to-end tests (Playwright):** in the top-level `e2e/` folder. They load the real site in a browser and check whole-page behaviour, for example "the opening hours section is visible on mobile".
 - Test what a **visitor sees and does**, not how the code is written inside.
 - Rules for running tests and removing tests are in `CLAUDE.md`, section 6.
-- The test tools are not set up yet. **Vitest** (unit) and **Playwright** (UI) are the recommended choices, pending approval.
+- **Decided and set up:** **Vitest** with Testing Library (unit tests) and **Playwright** with axe (UI and accessibility tests). Commands are in `CLAUDE.md`, section 6.
 
 ## 12. Migrating from the Vite boilerplate
 
-Current files (`src/App.tsx`, `src/App.css`, `src/index.css`, `src/assets/`) are demo content. When real work starts, in small steps:
-
-1. Create `src/app/`, `src/features/`, `src/shared/`.
-2. Move `App.tsx` to `src/app/App.tsx` and update `main.tsx`.
-3. Move global CSS into `src/app/styles/`. Remove the Vite and React demo content and logos.
-4. Add features one at a time, starting with `home`.
-5. After each step, run the checks in `CLAUDE.md` section 6.
+**Done.** The Vite demo files were removed and `src/` now uses `app/`, `features/` and `shared/`. When adding the next feature, copy the pattern in `src/features/home/`.
 
 ## 13. Future decisions (suggest first, do not add on your own)
 
 | Topic | Suggestion | When |
 |---|---|---|
-| Unit testing | Vitest + React Testing Library | Before the first real feature |
-| UI testing | Playwright test suite in `e2e/` | Before the first real feature |
 | Import aliases | e.g. `@/shared/...` (needs Vite and tsconfig changes) | If relative imports get messy |
 | Import-rule linting | Enforce section 5 automatically | After the first few features |
 | Routing | React Router | Only if multi-page is needed |

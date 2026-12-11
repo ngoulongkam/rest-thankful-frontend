@@ -1,0 +1,10 @@
+.section {
+  padding-block: var(--space-4) var(--space-5);
+  /* Leaves a little room above the heading when jumping here from the menu */
+  scroll-margin-top: var(--space-2);
+}
+
+.heading {
+  margin-bottom: var(--space-3);
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+}

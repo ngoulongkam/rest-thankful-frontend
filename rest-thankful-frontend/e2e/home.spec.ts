@@ -15,7 +15,7 @@ test.describe('Homepage', () => {
 
   test('shows the hero photo fully loaded', async ({ page }) => {
     // The cafe photo, or the placeholder shown when the photo file is missing
-    const photo = page.getByRole('img', { name: /inside the cafe|placeholder/i })
+    const photo = page.locator('main img').first()
     await expect(photo).toBeVisible()
     const loaded = await photo.evaluate(
       (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
@@ -43,10 +43,78 @@ test.describe('Homepage', () => {
     await expect(page.locator('main')).toBeFocused()
   })
 
-  test('"Find us" scrolls to the visit section', async ({ page }) => {
+  test('"Find us" button scrolls to the location section', async ({ page }) => {
     await page.getByRole('link', { name: 'Find us' }).click()
-    await expect(page).toHaveURL(/#visit$/)
-    await expect(page.getByRole('heading', { name: 'Visit us' })).toBeInViewport()
+    await expect(page).toHaveURL(/#location$/)
+    await expect(page.getByRole('heading', { level: 2, name: 'Find us' })).toBeInViewport()
+  })
+
+  test('every menu link scrolls to its section', async ({ page }) => {
+    const sections = [
+      { link: 'About', heading: 'About us', hash: '#about' },
+      { link: 'Gallery', heading: 'Gallery', hash: '#gallery' },
+      { link: 'Hours', heading: 'Opening hours', hash: '#opening-hours' },
+      { link: 'Contact', heading: 'Contact', hash: '#contact' },
+      { link: 'Location', heading: 'Find us', hash: '#location' },
+    ]
+    for (const { link, heading, hash } of sections) {
+      await page
+        .getByRole('navigation', { name: 'Main' })
+        .getByRole('link', { name: link, exact: true })
+        .click()
+      await expect(page).toHaveURL(new RegExp(`${hash}$`))
+      await expect(page.getByRole('heading', { level: 2, name: heading })).toBeInViewport()
+    }
+  })
+
+  test('Opening hours and Contact sit side by side on wide screens, with Find us on its own', async ({
+    page,
+    viewport,
+  }) => {
+    const hours = await page.locator('#opening-hours').boundingBox()
+    const contact = await page.locator('#contact').boundingBox()
+    const location = await page.locator('#location').boundingBox()
+
+    if (viewport!.width >= 768) {
+      expect(Math.abs(hours!.y - contact!.y)).toBeLessThan(2) // same row
+      expect(contact!.x).toBeGreaterThan(hours!.x + hours!.width - 1) // contact on the right
+
+      // The two cards are the same height, so they look lined up
+      const hoursCard = await page.locator('#opening-hours > div').boundingBox()
+      const contactCard = await page.locator('#contact > div').boundingBox()
+      expect(Math.abs(hoursCard!.height - contactCard!.height)).toBeLessThan(2)
+    } else {
+      expect(contact!.y).toBeGreaterThan(hours!.y) // stacked on phones
+    }
+    // Find us is always below both
+    expect(location!.y).toBeGreaterThan(Math.max(hours!.y, contact!.y))
+  })
+
+  test('every menu link is visible without opening anything', async ({ page }) => {
+    const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
+    await expect(links).toHaveCount(5)
+    for (const link of await links.all()) {
+      await expect(link).toBeVisible()
+    }
+  })
+
+  test('gallery photos load when scrolled to', async ({ page }) => {
+    await page.locator('#gallery').scrollIntoViewIfNeeded()
+    const photos = page.locator('#gallery img')
+    const count = await photos.count()
+    if (count === 0) {
+      // The photos are kept out of git, so there may be none on a fresh clone
+      await expect(page.getByText('Photos coming soon.')).toBeVisible()
+      return
+    }
+    // 9 photos fill a neat 3 by 3 grid
+    expect(count).toBe(9)
+    for (let i = 0; i < count; i++) {
+      await photos.nth(i).scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => photos.nth(i).evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
+    }
   })
 
   test('hero text stays inside the page at phone, tablet and laptop widths', async ({
@@ -94,6 +162,6 @@ test.describe('Homepage', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Find us' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Visit us' })).toBeAttached()
+    await expect(page.getByRole('heading', { level: 2, name: 'Find us' })).toBeAttached()
   })
 })

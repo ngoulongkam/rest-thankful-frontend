@@ -36,7 +36,7 @@ The cafe is a cliff-top stop on the Great Orme, at the end of a long uphill walk
 - One consistent colour scheme (light only, no dark mode).
 - A large, welcoming photo on the homepage (see section 3.4).
 
-## 3. Style guide (starting point, TBC)
+## 3. Style guide
 
 ### 3.1 Colour
 Final colours must be tested for contrast before use.
@@ -48,15 +48,14 @@ Final colours must be tested for contrast before use.
 | Accent | `#8A4F3A` (terracotta) | Buttons, links, small labels |
 | Accent text | `#FFFFFF` | Text on the accent colour |
 
-Estimated contrast: text on background is very high, and the accent against both white and cream is about 6:1. WCAG AA needs 4.5:1 for normal text. **Check these with a contrast tool** before locking them in.
+**Decided (used on the homepage).** Measured contrast: text on background 16.9:1, accent on background 6.0:1, white on accent 6.4:1. WCAG AA needs 4.5:1 for normal text. Any new colour pair must be checked the same way.
 
 Store colours as **CSS variables** in `app/styles/` (see `ARCHITECTURE.md`, section 7), never as repeated hard-coded values.
 
 ### 3.2 Typography
-- **Headlines:** an elegant serif display font.
-- **Body and UI:** a clean, readable sans-serif.
-- Pick **free, open-licence fonts** (for example from Google Fonts), because paid or custom fonts cannot be used.
-- Self-host the fonts if possible, to avoid sending visitors' data to third parties (see security in `PRD.md`).
+- **Headlines:** **Fraunces**, an elegant serif (decided).
+- **Body and UI:** **Inter**, a clean, readable sans-serif (decided).
+- Both are free, open-licence fonts, installed through npm (`@fontsource-variable/...`) and **self-hosted**, so no visitor data goes to third parties (see security in `PRD.md`). System fonts show first, then the web fonts swap in.
 - Big headlines that scale smoothly between mobile and desktop (for example CSS `clamp()`).
 - Body text is **at least 16px**.
 
@@ -126,9 +125,9 @@ Also:
 - [x] Animation: a small amount, accessible and mobile friendly (section 3.6)
 - [x] Large photos: a large, welcoming photo on the homepage (section 3.4)
 
+- [x] Colour palette (checked for contrast) and fonts (Fraunces and Inter), see sections 3.1 and 3.2
+
 **Still to decide (TBC)**
-- [ ] Final colour palette (and contrast check)
-- [ ] Chosen heading and body fonts (free licences)
 - [ ] Whether other sections (About, Gallery, Find Us) also get large photos
 
 ## 6. Keeping this document up to date

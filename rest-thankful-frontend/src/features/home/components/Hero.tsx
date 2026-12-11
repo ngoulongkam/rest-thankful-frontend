@@ -22,7 +22,7 @@ export function Hero() {
           {cafe.name}
         </h1>
         <p className={styles.tagline}>{heroTagline}</p>
-        <a className={styles.button} href="#visit">
+        <a className={styles.button} href="#location">
           Find us
         </a>
       </div>

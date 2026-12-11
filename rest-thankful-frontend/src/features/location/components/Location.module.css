@@ -1,0 +1,6 @@
+.address {
+  display: grid;
+  margin-block: var(--space-1);
+  font-style: normal;
+  font-weight: 600;
+}
